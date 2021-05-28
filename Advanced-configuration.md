@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 Important configuration variables are here
 | Name            | Description |
 | --------------- | -----------:|
