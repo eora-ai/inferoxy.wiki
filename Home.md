@@ -51,7 +51,7 @@ Now we should run Redis in this network. Redis is needed to store information ab
 ```bash
 docker run --network redis --name redis redis:latest 
 ```
-Create `models.yaml` file with simple set of models. You can read about `models.yaml` [here](models_yaml) 
+Create `models.yaml` file with simple set of models. You can read about `models.yaml` [[here|Persistent model information]].
 ```yaml
 stub:
   address: public.registry.visionhub.ru/models/stub:v5
