@@ -1,5 +1,3 @@
-# Detailed overview
-
 ## Architecture
 
 TODO: put image of architecture
