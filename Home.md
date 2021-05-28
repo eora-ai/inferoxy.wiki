@@ -22,7 +22,7 @@ There are several alternatives:
 - airflow
 - kfserving
 
-The detailed comparison you can find [here](getting_started/comparisons)
+The detailed comparison you can find [here](comparisons)
 
 ## Requirements
 You can run Inferoxy locally on a single machine or [k8s](https://kubernetes.io/) cluster. 
@@ -53,7 +53,7 @@ Now we should run Redis in this network. Redis is needed to store information ab
 ```bash
 docker run --network redis --name redis redis:latest 
 ```
-Create `models.yaml` file with simple set of models. You can read about `models.yaml` [here](getting_started/models_yaml) 
+Create `models.yaml` file with simple set of models. You can read about `models.yaml` [here](models_yaml) 
 ```yaml
 stub:
   address: public.registry.visionhub.ru/models/stub:v5
@@ -74,6 +74,6 @@ docker run --env-file .env.dev
 ```
 
 ## Next
-- [Detailed overiew](getting_started/detailed_overview)
-- [Advanced configuration](getting_started/configuration)
-- [Deploy on k8s](getting_started/deploy_on_k8s)
+- [Detailed overiew](detailed_overview)
+- [Advanced configuration](configuration)
+- [Deploy on k8s](deploy_on_k8s)
