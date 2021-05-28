@@ -1,7 +1,3 @@
-# Deploy on Kubernetes
-
-[[_TOC_]]
-
 ## Prerequirements
 
 ### Cluster
