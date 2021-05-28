@@ -1,7 +1,5 @@
 # Inferoxy documentation
 
-[[_TOC_]]
-
 ## What is it?
 
 Inferoxy is a service for quickly deploying and using machine learning models.
@@ -22,7 +20,7 @@ There are several alternatives:
 - airflow
 - kfserving
 
-The detailed comparison you can find [here](comparisons)
+The detailed comparison you can find [[Comparison]].
 
 ## Requirements
 You can run Inferoxy locally on a single machine or [k8s](https://kubernetes.io/) cluster. 
@@ -31,7 +29,7 @@ For run Inferoxy, you should have a minimum **4GB RAM**.
 ## Basic commands
 
 ## Local run
-To run locally you should use Inferoxy docker image. Last version you can find [here](https://gitlab.com/eora/data-lab/visionhub/inferoxy/-/releases)
+To run locally you should use Inferoxy docker image. Last version you can find [here](https://github.com/eora-ai/inferoxy/releases)
 ```bash
 docker pull public.registry.visionhub.ru/inferoxy:v1.0.4
 ```
@@ -74,6 +72,6 @@ docker run --env-file .env.dev
 ```
 
 ## Next
-- [Detailed overiew](detailed_overview)
-- [Advanced configuration](configuration)
-- [Deploy on k8s](deploy_on_k8s)
+- [[Detailed overview]]
+- [[Advanced configuration]]
+- [[Deploy on kubernetes]]
