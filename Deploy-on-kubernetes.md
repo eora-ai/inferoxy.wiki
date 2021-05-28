@@ -276,6 +276,6 @@ kubectl -n sandbox apply -f inferoxy_deployment.yaml
 
 ## Next
 
-- [Simple application using inferoxy](simple_program_that_uses_inferoxy)
-- [Advanced configuration](configuration)
+- [[Simple application using inferoxy]]
+- [[Advanced configuration]]
 
