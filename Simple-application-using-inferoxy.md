@@ -5,10 +5,11 @@ We will build an web app that counts number of peoples on the photo.
 We will using python and [FastAPI](https://fastapi.tiangolo.com) and latest Inferoxy version alongside with `public.registry.visionhub.ru/models/facedet_recognition:v5` model.
 This model search faces on image and returns it landmarks and bounding boxes.
 
-## Prerequirements
+## Requirements
 
 - python 3.9
-- docker 20.10.6 with docker-compose
+- docker 20.10.6 with docker-compose and nvidia-docker
+- you should have GPU
 - [fastapi 0.65.1](https://pypi.org/project/fastapi/0.65.1/) or latest
 - [uvicorn 0.13.4](https://pypi.org/project/uvicorn/0.13.4/) or latest
 - [python-multipart 0.0.5](https://pypi.org/project/python-multipart/0.0.5/) or latest version
