@@ -153,7 +153,7 @@ INFO:tester:====================
 ```
 If you see **FAILED** in any of the sections `IMAGE_MODE` or `VIDEO_MODE`, pay attention on those images or videos which your model failed on and fix the errors. Repeat building the image and running the tests until success.
 
-## 7. Place your model description into Inferoxy's `models.yaml` config file and start Inferoxy
+## 5. Place your model description into Inferoxy's `models.yaml` config file and start Inferoxy
 As mentioned in [[Simple application using Inferoxy]] the next step is to put model's info into the `models.yaml` config. Let's define it:
 ```yaml
 stub:
