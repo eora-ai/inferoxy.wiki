@@ -82,7 +82,7 @@ stub:
   batch_size: 32
   run_on_gpu: False
   stateless: True
-```.
+```
 Follow the steps in [[Getting Started]] to run Inferoxy with the new `models.yaml` configuration.
 When it's ready, we can make inference with a simple application in Python:
 ```python
