@@ -1,8 +1,8 @@
 - **[[Home]]**
 - **[[Getting Started]]**
 - **[[Detailed overview]]**
-- **[[Create your model]]**
 - **[[Comparison]]**
+- **[[Create your model]]**
 - **[[Simple application using Inferoxy]]**
 - **[[Advanced configuration]]**
 - **[[Deploy on Kubernetes]]**
