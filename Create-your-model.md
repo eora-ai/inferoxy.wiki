@@ -117,5 +117,5 @@ data = response.json()
 print(data['outputs'][0]['output'])
 ```
 ```bash
-> {'height': 720, 'width': 1280}
+>>> {'height': 720, 'width': 1280}
 ```
