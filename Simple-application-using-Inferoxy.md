@@ -1,9 +1,9 @@
-Before we start you need to have running inferoxy container localy or in [[k8s|Deploy on kubernetes]].
+Before we start you need to have running Inferoxy container localy or in [[k8s|Deploy on kubernetes]].
 
 ## Description
-We will build an web app that counts number of peoples on the photo.
-We will using python and [FastAPI](https://fastapi.tiangolo.com) and latest Inferoxy version alongside with `public.registry.visionhub.ru/models/facedet_recognition:v5` model.
-This model search faces on image and returns it landmarks and bounding boxes.
+We will build a web app that counts number of people on a photo.
+We will be using Python and [FastAPI](https://fastapi.tiangolo.com) and the latest Inferoxy version alongside with `public.registry.visionhub.ru/models/facedet_recognition:v5` model.
+This model searches faces on an image and returns their bounding boxes with 5 landmarks.
 
 ## Requirements
 
@@ -16,10 +16,10 @@ This model search faces on image and returns it landmarks and bounding boxes.
 - [Pillow 8.2.0](https://pypi.org/project/Pillow/8.2.0/) to open images
 - [numpy 1.20.3](https://pypi.org/project/numpy/1.20.3) to read image in tensor
 
-## Simple web application that receive image
+## Simple web application that receives image
 
-We start by writing application that just receive an image and return something.
-Using FastAPI it is really simple.
+We start by writing application that just receives an image and returns something.
+Using FastAPI it is really easy.
 But firstly we need to create development environment. We will use [pyenv](https://github.com/pyenv/pyenv), but you can use whatever you want.
 ```bash
 >>> pyenv virtualenv 3.9.1 people_counter
@@ -29,7 +29,7 @@ Requirement already satisfied: pip in /Users/andrey/.pyenv/versions/3.9.1/envs/p
 >>> pyenv activate people_counter
 >>> pip install -U pip
 ```
-Now we can install all required packages. Let write `requirements.txt` file with all packages and versions 
+Now we can install all required packages. Let's write `requirements.txt` file with all packages and versions 
 
 ```
 numpy==1.20.3
@@ -44,7 +44,7 @@ Install requirements
 >>> pip install -r requirements.txt
 ```
 
-Now we can write our application. Let start with simple post method that receive text and return it in response
+Now we can write our application. Let's start with a simple post method that receives text and returns it in the response
 
 ```python
 from fastapi import FastAPI
@@ -60,7 +60,7 @@ Let's run our application
 ```bash
 uvicorn --reload main:app
 ```
-We can open http://localhost:8000/docs and test our application.
+We can open [http://localhost:8000/docs](http://localhost:8000/docs) and test our application.
 
 Now let's rewrite our `count_peoples` handler such that it can receive an image return file size.
 ```python
@@ -74,7 +74,7 @@ async def count_peoples(file: bytes = File(...)):
     return {"file_size": len(file)}
 ```
 
-Now we need to convert image to numpy ndarrays.
+Now we need to convert the image to numpy ndarray:
 
 ```python
 import io
@@ -98,9 +98,9 @@ async def count_peoples(image: bytes = File(...)):
     return {"shape": image_arr.shape[0]}
 ```
 
-## Make a docker image and docker-compose.yaml with redis and inferoxy
+## Make a Docker image and `docker-compose.yaml` with Redis and Inferoxy
 
-Let start with `Dockerfile` for our application
+Let's start with `Dockerfile` for our application
 ```dockerfile
 FROM python:3.9
 
@@ -168,10 +168,10 @@ MODEL_STORAGE_DATABASE_NUMBER=0
 LOGGING_LEVEL=INFO
 ```
 
-## Interaction with inferoxy
+## Interaction with Inferoxy
 
-We will use restapi bridge to communicate with inferoxy. So we need to define function `process` that will be take image in byte format make a packet and send it to inferoxy, receive result and return number of people in photo.
-Lets make outline of interaction with inferoxy
+We will use REST API bridge to communicate with Inferoxy. So we need to define function `process` that will take an image in bytes format, make a packet and send it to Inferoxy, after that it will receive result and return number of people on the photo.
+Let's make outline of interaction with Inferoxy
 
 ```python
 import io
@@ -211,7 +211,7 @@ async def count_peoples_route(image: bytes = File(...)):
     return {"peoples": peoples_number}
 ```
 
-Now let write implementation of `make_package`
+Now let's write implementation of `make_package`:
 
 ```python
 def make_package(image_arr: np.ndarray) -> dict:
@@ -229,7 +229,7 @@ def make_package(image_arr: np.ndarray) -> dict:
     }
 ```
 
-and `process` function
+and `process` function:
 
 ```python
 async def process(package: dict) -> dict:
@@ -243,4 +243,4 @@ async def process(package: dict) -> dict:
 
 ## Result
 
-All result you can find [here](https://github.com/eora-ai/people_counter)
+You can find the whole application implemented [here](https://github.com/eora-ai/people_counter)
