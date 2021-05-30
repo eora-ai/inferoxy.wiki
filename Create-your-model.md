@@ -5,10 +5,8 @@ There should be Docker 18+ version installed on you machine. Look at [here](http
 1. Create folder and put your Python code and model artefacts inside it
 2. Write script `model.py` with the function `predict_batch` implemented
 3. Write Dockerfile
-4. Add images and videos inside `test_data` folder: these are your test data files that should cover ideally all possible usage scenarios
-5. Build image
-6. Test your image, fix errors
-7. Place your model description into Inferoxy's `models.yaml` config file and start Inferoxy
+4. Test your model by adding example images and videos and running tests
+5. Place your model description into Inferoxy's `models.yaml` config file and start Inferoxy
 
 ## 1. Create folder and put your Python code and model artefacts inside it
 To simplify the demo, let's use our previously implemented example. Follow [the link](https://github.com/eora-ai/visionhub-cli), clone the repo and switch to the `example` folder: the model code and assets are already there.
@@ -107,8 +105,56 @@ Here user portion of the environment setup starts. You can base on any image and
 
 After environment setup you have to put one more necessarry block of a Dockerfile which starts from `BEGIN Vision Hub API` and ends with `END Vision Hub API`. This block is also **obligatory**, it's needed for starting the message broker.
 
-## 4. Add images and videos inside `test_data` folder
-
+## 4. Test your model by adding example images and videos and running tests
+### Test examples
+Add images and videos inside `test_data` folder: these are your test data files that should cover ideally all possible usage scenarios. The following formats are supported:
+- *images*: .jpg, .JPG, .jpeg, .JPEG, .png, .PNG files. Directory: `test_data/images`
+- *pickle objects*: .pkl, .pickle objects containing images and additional parameters in cases when the model uses `meta` parameter. Data type - dictionary with the following keys:
+```
+{
+    "image": np.ndarray of shape (H, W, 3), dtype=np.uint8, channels order: RGB,
+    "meta": <any pickle serializable object>
+}
+```
+Directory: `test_data/images`
+- **videos**: .mp4, .avi files. Directory: `test_data/videos`
+### Building image and running tests
+Build your image:
+```bash
+docker build -t stub .
+```
+Run tests
+```bash
+docker run --rm -e TEST_MODE=1 -e BATCH_SIZE=128 --gpus=all stub
+```
+In case of successful run you will see the following output:
+```
+INFO:tester:Setting up tester...
+INFO:tester:Tester is ready.
+INFO:tester:[IMAGE_MODE] Testing started.
+INFO:tester:[1/3 sample]: /app/test_data/images/shapki.jpg
+INFO:tester:prediction 1/1: {'height': 1280, 'width': 1920}
+INFO:tester:[1/3 sample]: PASSED.
+INFO:tester:[2/3 sample]: /app/test_data/images/example.pickle
+INFO:tester:prediction 1/1: {'height': 900, 'width': 1280}
+INFO:tester:[2/3 sample]: PASSED.
+INFO:tester:[3/3 sample]: /app/test_data/images/surfing.jpg
+INFO:tester:prediction 1/1: {'height': 900, 'width': 1280}
+INFO:tester:[3/3 sample]: PASSED.
+INFO:tester:====================
+INFO:tester:[IMAGE_MODE] 3/3 sample. TEST PASSED.
+INFO:tester:====================
+INFO:tester:[VIDEO_MODE] Testing started.
+INFO:tester:[1/1 video] /app/test_data/videos/1007660344-preview.mp4
+INFO:tester:[1/3 batch]
+INFO:tester:[2/3 batch]
+INFO:tester:[3/3 batch]
+INFO:tester:[1/1 video]: PASSED.
+INFO:tester:====================
+INFO:tester:[VIDEO_MODE] 1/1 video. TEST PASSED.
+INFO:tester:====================
+```
+If you see **FAILED** in any of the sections `IMAGE_MODE` or `VIDEO_MODE`, pay attention on those images or videos which your model failed on and fix the errors. Repeat building the image and running the tests until success.
 
 ## 7. Place your model description into Inferoxy's `models.yaml` config file and start Inferoxy
 As mentioned in [[Simple application using Inferoxy]] the next step is to put model's info into the `models.yaml` config. Let's define it:
