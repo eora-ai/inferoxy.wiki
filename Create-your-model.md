@@ -111,6 +111,7 @@ headers = {'Content-type': 'application/json', 'Accept': 'text/plain'}
 with Image.open("assets/input1.jpg") as image:
     img = np.array(image)
 
+package = make_package(img)
 response = requests.post(url, json=package, headers=headers)
 data = response.json()
 print(data['outputs'][0]['output'])
