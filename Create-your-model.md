@@ -165,6 +165,13 @@ stub:
   run_on_gpu: False
   stateless: True
 ```
+Here:
+- `stub` - unique name of the model
+- **address** - Docker image tag
+- **batch_size** - maximum batch size supported by the model
+- **run_on_gpu** - whether to run the model on GPU or CPU
+- **stateless** - whether the model keeps user state
+
 Follow the steps in [[Getting Started]] to run Inferoxy with the new `models.yaml` configuration.
 When it's ready, we can make inference with a simple application in Python:
 ```python
