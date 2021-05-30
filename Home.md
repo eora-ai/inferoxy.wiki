@@ -2,7 +2,7 @@
 
 ## What is it?
 
-Inferoxy is a service for quickly deploying and using dockerized Computer Vision models. 
+Inferoxy is a service for quick deploying and using dockerized Computer Vision models. 
 It's a core of EORA's Computer Vision platform [Vision Hub](https://www.visionhub.ru/) that runs on top of AWS EKS.
 
 ## Why use it?
