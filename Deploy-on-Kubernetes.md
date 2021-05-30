@@ -1,10 +1,10 @@
-## Prerequirements
+## Requirements
 
 ### Cluster
 
-Before start Inferoxy in k8s you should have a managed cluster, for example in [AWS EKS](https://aws.amazon.com/ru/eks/?whats-new-cards.sort-by=item.additionalFields.postDateTime&whats-new-cards.sort-order=desc&eks-blogs.sort-by=item.additionalFields.createdDate&eks-blogs.sort-order=desc). 
-To run inferoxy you should have at least one CPU node with 4 GB free RAM.
-Also, if you want to make GPU inference, you should have GPU nodes in a cluster. To add gpu instances in AWS EKS you can read [this tutorial](https://eksctl.io/usage/gpu-support/) 
+Before starting Inferoxy in k8s you should have a managed cluster, for example in [AWS EKS](https://aws.amazon.com/ru/eks/?whats-new-cards.sort-by=item.additionalFields.postDateTime&whats-new-cards.sort-order=desc&eks-blogs.sort-by=item.additionalFields.createdDate&eks-blogs.sort-order=desc). 
+To run Inferoxy you should have at least one CPU node with 4 GB of free RAM.
+Also, if you want to make the GPU inference, you should have GPU nodes in a cluster. To add GPU instances in AWS EKS you can read [this tutorial](https://eksctl.io/usage/gpu-support/) 
 
 ### Local software
 
@@ -12,15 +12,15 @@ You should have installed `kubectl` and some text editor.
 
 ## Create test environment
 
-Before we start let create sandbox namespace in k8s.
+Before we start let's create a sandbox namespace in k8s.
 
 ```bash
 kubectl create namespace sandbox
 ```
 
-## Start redis deployment
+## Start Redis deployment
 
-Firstly we need to start redis deployment and service.
+Firstly we need to start Redis deployment and service.
 
 
 ```yaml
@@ -74,7 +74,7 @@ spec:
         - containerPort: 6379
 ```
 
-After redis configuration files are created we can easily start redis.
+When Redis configuration files are created we can easily start Redis.
 ```bash
 kubectl -n sandbox apply -f redis_deployment.yaml
 kubectl -n sandbox apply -f redis_service.yaml
@@ -104,7 +104,7 @@ data:
   MODEL_STORAGE_DATABASE_NUMBER: "0"
 ```
 
-Now  we need to apply config map to cluster.
+Now we need to apply config map to cluster.
 
 ```bash
 kubectl -n sandbox apply -f inferoxy_config.yaml
@@ -112,9 +112,9 @@ kubectl -n sandbox apply -f inferoxy_config.yaml
 
 ## Create k8s access tokens
 
-Now we need to create access token. Inferoxy use this token to create pods with models.
+Now we need to create access token. Inferoxy uses this token to create pods with models.
 
-Firstly, we need to create service account.
+Firstly, we need to create a service account.
 
 ```bash
 kubectl -n sandbox apply -f - <<EOF
@@ -173,7 +173,7 @@ kubectl describe secret/model-starter-token-bgwp2
 >>> token:      <*your token here*>
 ```
 
-After we obtain a token we need to pass it to inferoxy as a ENV variable.
+After we obtain a token we need to pass it to Inferoxy as a ENV variable.
 
 ```bash
 kubectl -n sandbox create secret generic service-account-token --from-literal=token="<your token here>"
@@ -181,7 +181,7 @@ kubectl -n sandbox create secret generic service-account-token --from-literal=to
 
 ## Create inferoxy service
 
-After configuration is created we need to create inferoxy service.
+After configuration is created we need to create Inferoxy service.
 
 ```yaml
 # inferoxy_service.yaml
@@ -220,9 +220,9 @@ Now we need to apply service.
 kubectl -n sandbox apply -f inferoxy_service.yaml
 ```
 
-## Create inferoxy deployment
+## Create Inferoxy deployment
 
-Finally, we can create inferoxy deployment.
+Finally, we can create Inferoxy deployment.
 
 ```yaml
 # inferoxy_deployment.yaml
