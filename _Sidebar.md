@@ -2,6 +2,6 @@
 - **[[Getting Started]]**
 - **[[Detailed overview]]**
 - **[[Advanced configuration]]**
-- **[[Deploy on kubernetes]]**
+- **[[Deploy on Kubernetes]]**
 - **[[Comparison]]**
 - **[[Simple application using inferoxy]]**
