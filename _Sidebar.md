@@ -1,0 +1,7 @@
+- [[Home]]
+- [[Getting Started]]
+- [[Detailed overview]]
+- [[Advanced configuration]]
+- [[Deploy on kubernetes]]
+- [[Comparison]]
+- [[Simple application using inferoxy]]
