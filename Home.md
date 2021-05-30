@@ -20,7 +20,7 @@ You should use it if:
 There are several alternatives:
 - Triton
 - MLFlow
-- Airflow
+- Airflow / Kubeflow
 - KF Serving
 
 You can find the detailed comparison in [[Comparison]] section.
