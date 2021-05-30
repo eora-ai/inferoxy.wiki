@@ -88,9 +88,6 @@ Here:
 - `length`: total number of frames to expect when the last batch for this user comes
 - `audio_fps`: frames per second of the input video's audio stream
 
-### Processing modes
-TODO
-
 ## 3. Write Dockerfile
 Open Dockerfile and learn its content. This is an example of a Dockerfile that you will use for your models. It contains two stages for building the image. As a base stage we use base image from Vision Hub:
 ```Dockerfile
