@@ -26,8 +26,7 @@ docker network create inferoxy
 ```
 Now we should run Redis in this network. Redis is needed to store information about models.
 ```bash
-docker run -d --network inferoxy --name redis redi
-s:latest
+docker run -d --network inferoxy --name redis redis:latest
 ```
 Create `models.yaml` file with simple set of models. You can read about `models.yaml` [[here|Persistent model information]].
 ```yaml
