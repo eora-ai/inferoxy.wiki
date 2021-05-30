@@ -4,4 +4,4 @@
 - **[[Advanced configuration]]**
 - **[[Deploy on Kubernetes]]**
 - **[[Comparison]]**
-- **[[Simple application using inferoxy]]**
+- **[[Simple application using Inferoxy]]**
