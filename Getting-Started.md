@@ -31,7 +31,7 @@ Now we should run Redis in this network. Redis is needed to store information ab
 ```bash
 docker run -d --network inferoxy --name redis redis:latest
 ```
-Create `models.yaml` file with simple set of models. You can read about `models.yaml` [[here|Persistent model information]].
+Create `models.yaml` file with simple set of models. You can read about `models.yaml` [[here|Create your model]].
 ```yaml
 stub:
   address: public.registry.visionhub.ru/models/stub:v5
