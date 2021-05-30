@@ -1,11 +1,12 @@
 ## Requirements
 You can run Inferoxy locally on a single machine or [k8s](https://kubernetes.io/) cluster. 
-For run Inferoxy, you should have a minimum **4GB RAM**. 
+To run Inferoxy, you should have a minimum of **4GB RAM** and CPU or GPU device depending on your speed/cost trade-off.
 
 ## Basic commands
 
 ## Local run
-To run locally you should use Inferoxy docker image. Last version you can find [here](https://github.com/eora-ai/inferoxy/releases)
+To run locally you should use Inferoxy Docker image. The last version you can find 
+[here](https://github.com/eora-ai/inferoxy/releases).
 ```bash
 docker pull public.registry.visionhub.ru/inferoxy:v1.0.4
 ```
@@ -36,7 +37,7 @@ stub:
   stateless: True
 ```
 
-Now we can start inferoxy
+Now we can start Inferoxy:
 ```bash
 docker run --env-file .env.dev 
 	-v /var/run/docker.sock:/var/run/docker.sock \
