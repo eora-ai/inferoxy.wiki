@@ -15,10 +15,10 @@ You should use it if:
 ## Alternatives
 
 There are several alternatives:
-- triton
-- mlflow
-- airflow
-- kfserving
+- Triton
+- MLFlow
+- Airflow
+- KF Serving
 
 The detailed comparison you can find [[Comparison]].
 
