@@ -8,7 +8,7 @@ Currently, it has the following set of triggers:
   - `drop_rate > T_max`, where `drop_rate` - average time of processing one item of the batches times 
     total number of items in the input queue, `T_max` - configured maximum time value
 - Down triggers (↓):
-  - `drop_rate > T_min`, where `T_min` - configured minimum time value
+  - `drop_rate < T_min`, where `T_min` - configured minimum time value
   
 **For stateful models:**
 - Up triggers (↑):
