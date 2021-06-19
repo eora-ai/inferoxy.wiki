@@ -8,7 +8,7 @@ There should be Docker 18+ version installed on you machine. Look at [here](http
 4. Test your model by adding example images and videos and running tests
 5. Place your model description into Inferoxy's `models.yaml` config file and start Inferoxy
 
-## 1. Create folder and put your Python code and model artefacts inside it
+## 1. Create folder and put your Python code and model artifacts inside it
 To simplify the demo, let's use our previously implemented example. Follow [the link](https://github.com/eora-ai/visionhub-cli), clone the repo and switch to the `example` folder: the model code and assets are already there.
 
 ## 2. Write script `model.py` with the function `predict_batch` implemented
