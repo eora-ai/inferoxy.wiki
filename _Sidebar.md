@@ -1,5 +1,6 @@
 - **[[Home]]**
 - **[[Getting Started]]**
+  - **[[ZMQ python API documentation]]**
 - **[[Detailed overview]]**
 - **[[Comparison]]**
 - **[[Create your model]]**
